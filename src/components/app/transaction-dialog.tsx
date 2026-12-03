@@ -79,9 +79,9 @@ export function TransactionDialog({
 
   async function save() {
     const parsed = schema.safeParse({ description, amount: value, date, count: isCredit || repeat ? n : 1 });
-    if (!parsed.success) return toast.error(parsed.error.issues[0]?.message ?? "Dados inválidos");
-    if (isCredit && !cardId) return toast.error("Escolha o cartão");
-    if (type === "saving" && !goalId) return toast.error("Escolha a meta");
+    if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Dados inválidos"); return; }
+    if (isCredit && !cardId) { toast.error("Escolha o cartão"); return; }
+    if (type === "saving" && !goalId) { toast.error("Escolha a meta"); return; }
     const base = {
       type,
       description: parsed.data.description,
